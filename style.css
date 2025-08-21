@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff); /* soft light gradient */
+  color: #333;
+  padding: 20px;
+}
+
+/* Container */
+.container {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 40px 30px;
+  text-align: center;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Heading */
+.container::before {
+  content: "⏱ Stopwatch";
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 25px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.8s ease;
+}
+
+/* Timer display */
+.time {
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.digit {
+  font-size: 2.4rem;
+  background: #f0f4ff;
+  border: 2px solid #3b82f6;
+  padding: 12px 18px;
+  border-radius: 10px;
+  min-width: 60px;
+  text-align: center;
+  color: #1d4ed8;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.digit:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+}
+
+.txt {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: auto 6px;
+  color: #666;
+}
+
+/* Buttons */
+.btn-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Button colors */
+#start {
+  background: #22c55e;
+  color: #fff;
+}
+
+#start:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+}
+
+#stop {
+  background: #ef4444;
+  color: #fff;
+}
+
+#stop:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+#reset {
+  background: #3b82f6;
+  color: #fff;
+}
+
+#reset:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .time {
+    font-size: 2rem;
+  }
+
+  .digit {
+    font-size: 2rem;
+    min-width: 50px;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 8px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .time {
+    font-size: 1.6rem;
+  }
+
+  .digit {
+    font-size: 1.6rem;
+    min-width: 40px;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+  }
+}
